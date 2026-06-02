@@ -1,7 +1,134 @@
-import { useState } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Calendar, Briefcase, GraduationCap, Download, CheckCircle, Award } from 'lucide-react';
+import { Calendar, Briefcase, GraduationCap, Download, CheckCircle, Award, Camera, Trash2, ImageIcon } from 'lucide-react';
 import { personalInfo, experiences } from '../data';
+
+const AVATAR_STORAGE_KEY = 'hannkey_avatar';
+
+function AvatarEditor() {
+  const [src, setSrc] = useState<string>(() => {
+    try {
+      return localStorage.getItem(AVATAR_STORAGE_KEY) || personalInfo.avatarUrl;
+    } catch {
+      return personalInfo.avatarUrl;
+    }
+  });
+  const [hovering, setHovering] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  const showToast = useCallback((msg: string) => {
+    setToast(msg);
+    setTimeout(() => setToast(null), 2500);
+  }, []);
+
+  const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      showToast('File harus berupa gambar.');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      showToast('Ukuran file maksimal 5 MB.');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const dataUrl = ev.target?.result as string;
+      setSrc(dataUrl);
+      try { localStorage.setItem(AVATAR_STORAGE_KEY, dataUrl); } catch { /* quota */ }
+      showToast('Foto berhasil diganti!');
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
+
+  const resetPhoto = (ev: React.MouseEvent) => {
+    ev.stopPropagation();
+    setSrc(personalInfo.avatarUrl);
+    try { localStorage.removeItem(AVATAR_STORAGE_KEY); } catch { /* ignore */ }
+    showToast('Foto dikembalikan ke semula.');
+  };
+
+  const isCustom = src !== personalInfo.avatarUrl;
+
+  return (
+    <div className="relative shrink-0" style={{ width: 64, height: 64 }}>
+      <input
+        ref={fileRef}
+        type="file"
+        accept="image/*"
+        className="hidden"
+        onChange={handleFile}
+      />
+
+      {/* avatar circle */}
+      <motion.div
+        whileHover={{ scale: 1.08 }}
+        onHoverStart={() => setHovering(true)}
+        onHoverEnd={() => setHovering(false)}
+        onClick={() => fileRef.current?.click()}
+        className="w-16 h-16 rounded-full bg-neutral-800 border-2 border-indigo-500 p-0.5 shadow-md shadow-indigo-500/10 cursor-pointer overflow-hidden relative"
+        title="Klik untuk ganti foto"
+      >
+        <img
+          src={src}
+          alt={personalInfo.name}
+          className="w-full h-full rounded-full object-cover"
+          referrerPolicy="no-referrer"
+        />
+        {/* camera overlay */}
+        <AnimatePresence>
+          {hovering && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 rounded-full bg-black/60 flex flex-col items-center justify-center gap-0.5"
+            >
+              <Camera size={16} className="text-white" />
+              <span className="text-[8px] font-mono text-white leading-none">Ganti</span>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
+
+      {/* reset button — only when custom photo is active */}
+      <AnimatePresence>
+        {isCustom && (
+          <motion.button
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0, opacity: 0 }}
+            whileHover={{ scale: 1.15 }}
+            whileTap={{ scale: 0.9 }}
+            onClick={resetPhoto}
+            title="Hapus & kembalikan foto asal"
+            className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-neutral-900 border border-neutral-700 flex items-center justify-center text-red-400 hover:bg-red-950 hover:border-red-600 transition-colors cursor-pointer z-10"
+          >
+            <Trash2 size={10} />
+          </motion.button>
+        )}
+      </AnimatePresence>
+
+      {/* toast notification */}
+      <AnimatePresence>
+        {toast && (
+          <motion.div
+            initial={{ opacity: 0, y: 6, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.9 }}
+            className="absolute left-1/2 -translate-x-1/2 top-[72px] z-50 whitespace-nowrap bg-neutral-900 border border-neutral-700 text-white text-[10px] font-mono px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1.5 pointer-events-none"
+          >
+            <ImageIcon size={10} className="text-indigo-400 shrink-0" />
+            {toast}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 export default function About() {
   const [activeTab, setActiveTab] = useState<'experience' | 'story'>('experience');
@@ -48,13 +175,7 @@ export default function About() {
               
               <div className="space-y-6 relative z-10">
                 <div className="flex items-center space-x-4">
-                  <motion.img
-                    whileHover={{ rotate: 3, scale: 1.08 }}
-                    src={personalInfo.avatarUrl}
-                    alt={personalInfo.name}
-                    className="w-16 h-16 rounded-full bg-neutral-800 border-2 border-indigo-500 p-0.5 shadow-md shadow-indigo-500/10"
-                    referrerPolicy="no-referrer"
-                  />
+                  <AvatarEditor />
                   <div>
                     <h3 className="text-lg font-sans font-bold text-white leading-normal">{personalInfo.name}</h3>
                     <p className="text-xs font-mono text-indigo-400">{personalInfo.title}</p>

@@ -13,6 +13,15 @@ export default function About() {
   const [downloadSuccess, setDownloadSuccess] = useState(false);
 
   const triggerDownload = () => {
+    // Create download link for the CV
+    const link = document.createElement('a');
+    link.href = personalInfo.resumeUrl;
+    link.download = 'CV-HannKey16.pdf';
+    link.target = '_blank';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
     setDownloadSuccess(true);
     setTimeout(() => setDownloadSuccess(false), 2500);
   };
