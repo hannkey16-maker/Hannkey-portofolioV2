@@ -15,7 +15,7 @@ export const personalInfo = {
   bio: 'Seorang Fullstack Developer berdedikasi tinggi yang fokus menciptakan solusi web bersih, cepat, dan bermakna. Berpengalaman dalam merancang arsitektur sistem modern menggunakan Laravel, React, dan ekosistem Next.js.',
   subBio: 'Saya percaya bahwa estetika dan performa harus berjalan beriringan. Setiap baris kode ditulis dengan presisi untuk memastikan pengalaman pengguna yang luar biasa dari sisi visual hingga kestabilan backend.',
   avatarUrl: 'https://api.dicebear.com/7.x/adventurer/svg?seed=hannkey16',
-  resumeUrl: '#',
+  resumeUrl: '/CV-HannKey16.pdf',
   metrics: [
     { value: '3+', label: 'Tahun Pengalaman' },
     { value: '25+', label: 'Proyek Selesai' },
