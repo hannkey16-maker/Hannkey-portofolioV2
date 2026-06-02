@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV – HannKey16</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fff;
+      color: #1a1a1a;
+      font-size: 13px;
+      line-height: 1.55;
+      padding: 40px 48px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2.5px solid #4f46e5;
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      gap: 24px;
+    }
+    .header-left h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #0f0f0f;
+      letter-spacing: -0.5px;
+    }
+    .header-left .title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #4f46e5;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-top: 4px;
+    }
+    .header-right {
+      text-align: right;
+      font-size: 11.5px;
+      color: #555;
+      line-height: 1.8;
+    }
+    .header-right a { color: #4f46e5; text-decoration: none; }
+
+    /* ── Section ── */
+    .section { margin-bottom: 20px; }
+    .section-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #4f46e5;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 5px;
+      margin-bottom: 12px;
+    }
+
+    /* ── Bio ── */
+    .bio { color: #374151; font-size: 12.5px; line-height: 1.65; }
+
+    /* ── Experience ── */
+    .exp-item { margin-bottom: 14px; }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .exp-role { font-weight: 700; font-size: 13.5px; color: #111; }
+    .exp-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #6366f1;
+      white-space: nowrap;
+      background: #eef2ff;
+      padding: 2px 8px;
+      border-radius: 9999px;
+    }
+    .exp-company {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: #6b7280;
+      text-transform: uppercase;
+      margin: 2px 0 4px;
+      font-weight: 600;
+    }
+    .exp-desc { color: #4b5563; font-size: 12px; margin-bottom: 5px; }
+    .exp-bullets { padding-left: 0; list-style: none; }
+    .exp-bullets li {
+      font-size: 11.5px;
+      color: #6b7280;
+      padding-left: 14px;
+      position: relative;
+      margin-bottom: 2px;
+    }
+    .exp-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: #4f46e5;
+      font-size: 10px;
+      top: 1px;
+    }
+
+    /* ── Skills ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px 16px;
+    }
+    .skill-group-title {
+      font-weight: 700;
+      font-size: 11.5px;
+      color: #1f2937;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .skill-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      background: #f3f4f6;
+      color: #374151;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid #e5e7eb;
+    }
+
+    /* ── Services ── */
+    .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .service-item {
+      border: 1px solid #e5e7eb;
+      border-left: 3px solid #4f46e5;
+      border-radius: 4px;
+      padding: 8px 10px;
+    }
+    .service-title { font-weight: 700; font-size: 12px; color: #111; margin-bottom: 3px; }
+    .service-desc { font-size: 11px; color: #6b7280; line-height: 1.5; }
+
+    /* ── Metrics ── */
+    .metrics { display: flex; gap: 24px; margin-top: 6px; }
+    .metric-val { font-size: 20px; font-weight: 800; color: #4f46e5; }
+    .metric-label { font-size: 10px; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid #e5e7eb;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      color: #9ca3af;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @media print {
+      body { padding: 28px 36px; }
+      @page { margin: 0; size: A4; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1>HannKey16</h1>
+      <div class="title">Fullstack Web Developer &amp; Designer</div>
+    </div>
+    <div class="header-right">
+      📧 hannkey16@gmail.com<br/>
+      🐙 github.com/hannkey16<br/>
+      💼 linkedin.com/in/hannkey16<br/>
+      📸 instagram.com/hannkey16
+    </div>
+  </div>
+
+  <!-- BIO -->
+  <div class="section">
+    <div class="section-title">Profil Singkat</div>
+    <p class="bio">
+      Seorang Fullstack Developer berdedikasi tinggi yang fokus menciptakan solusi web bersih, cepat, dan bermakna.
+      Berpengalaman dalam merancang arsitektur sistem modern menggunakan Laravel, React, dan ekosistem Next.js.
+      Saya percaya bahwa estetika dan performa harus berjalan beriringan — setiap baris kode ditulis dengan presisi
+      untuk memastikan pengalaman pengguna yang luar biasa dari sisi visual hingga kestabilan backend.
+    </p>
+  </div>
+
+  <!-- METRICS -->
+  <div class="section">
+    <div class="metrics">
+      <div>
+        <div class="metric-val">3+</div>
+        <div class="metric-label">Tahun Pengalaman</div>
+      </div>
+      <div>
+        <div class="metric-val">25+</div>
+        <div class="metric-label">Proyek Selesai</div>
+      </div>
+      <div>
+        <div class="metric-val">15+</div>
+        <div class="metric-label">Klien Puas</div>
+      </div>
+      <div>
+        <div class="metric-val">99.9%</div>
+        <div class="metric-label">Uptime Sistem</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PENGALAMAN -->
+  <div class="section">
+    <div class="section-title">Pengalaman Kerja</div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <span class="exp-role">Lead Fullstack Developer</span>
+        <span class="exp-period">2024 – Sekarang</span>
+      </div>
+      <div class="exp-company">Sinergi Digital Sejahtera</div>
+      <p class="exp-desc">Memimpin tim pengembang dalam menciptakan platform SaaS e-commerce berkinerja tinggi berbasis Laravel API dan React Frontend.</p>
+      <ul class="exp-bullets">
+        <li>Merancang sistem manajemen inventory real-time dengan queue processing Laravel.</li>
+        <li>Meningkatkan kecepatan load halaman sebesar 40% melalui server-side rendering dan optimasi query database.</li>
+        <li>Melakukan review kode secara berkala untuk menerapkan standar penulisan kode bersih SOLID.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <span class="exp-role">Backend Engineer (Laravel Specialist)</span>
+        <span class="exp-period">2023 – 2024</span>
+      </div>
+      <div class="exp-company">TechInovasi Pratama</div>
+      <p class="exp-desc">Mengembangkan dan memelihara sistem ERP internal perusahaan berskala menengah dengan integrasi payment gateway internasional.</p>
+      <ul class="exp-bullets">
+        <li>Mengintegrasikan Stripe, Midtrans, dan API kustom logistik Pihak Ketiga.</li>
+        <li>Merestrukturisasi legacy database MySQL berukuran 50GB+ sehingga memangkas query latency hingga 60%.</li>
+        <li>Menulis automated unit tests dan integration tests dengan cakupan testing mencapai 85%.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-header">
+        <span class="exp-role">Junior Web Developer</span>
+        <span class="exp-period">2022 – 2023</span>
+      </div>
+      <div class="exp-company">Creative Media Studio</div>
+      <p class="exp-desc">Membangun landing pages responsif berkonversi tinggi dan portal berita interaktif untuk berbagai sektor bisnis.</p>
+      <ul class="exp-bullets">
+        <li>Mengembangkan website multi-bahasa menggunakan Laravel Blade &amp; Tailwind CSS.</li>
+        <li>Melaksanakan optimasi SEO on-page dan audit aksesibilitas (W3C/WCAG).</li>
+        <li>Collab dengan desainer UI/UX untuk mengimplementasikan animasi transisi mikro yang mulus.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section">
+    <div class="section-title">Keahlian Teknis</div>
+    <div class="skills-grid">
+      <div>
+        <div class="skill-group-title">Bahasa</div>
+        <div class="skill-tags">
+          <span class="skill-tag">PHP</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">JavaScript</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">HTML &amp; CSS</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-title">Frontend</div>
+        <div class="skill-tags">
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Tailwind CSS</span>
+          <span class="skill-tag">Vue.js</span>
+          <span class="skill-tag">Inertia.js</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-title">Backend</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Laravel</span>
+          <span class="skill-tag">Node.js</span>
+          <span class="skill-tag">Express</span>
+          <span class="skill-tag">RESTful API</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-title">Database</div>
+        <div class="skill-tags">
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">Redis</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-title">Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Git &amp; GitHub</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">VS Code</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-title">Layanan</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Fullstack Dev</span>
+          <span class="skill-tag">API Design</span>
+          <span class="skill-tag">UI/UX</span>
+          <span class="skill-tag">DB Architect</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYANAN -->
+  <div class="section">
+    <div class="section-title">Layanan yang Ditawarkan</div>
+    <div class="services-grid">
+      <div class="service-item">
+        <div class="service-title">Fullstack Web Development</div>
+        <div class="service-desc">Membangun aplikasi web kustom dari nol menggunakan Laravel PHP &amp; React dengan keamanan data kelas atas.</div>
+      </div>
+      <div class="service-item">
+        <div class="service-title">API Development &amp; Integration</div>
+        <div class="service-desc">Mendesain API RESTful &amp; GraphQL yang tangguh, aman, dan mudah diintegrasikan.</div>
+      </div>
+      <div class="service-item">
+        <div class="service-title">UI/UX Interactive Design</div>
+        <div class="service-desc">Menciptakan prototipe desain intuitif &amp; ramah seluler menggunakan Figma sebelum dikodekan.</div>
+      </div>
+      <div class="service-item">
+        <div class="service-title">Database &amp; Cloud Architect</div>
+        <div class="service-desc">Mengoptimalkan skema database relational (MySQL, PostgreSQL) dan deployment di environment modern.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>HannKey16 — Curriculum Vitae</span>
+    <span>Dokumen ini digenerate dari portfolio hannkey16.replit.app</span>
+  </div>
+
+</body>
+</html>
