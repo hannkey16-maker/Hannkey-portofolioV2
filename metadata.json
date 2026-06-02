@@ -1,0 +1,6 @@
+{
+  "name": "HannKey16 Portfolio",
+  "description": "A clean, modern, and highly interactive developer portfolio website for HannKey16, featuring project showcases, skills tracking, and a sleek user interface.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
